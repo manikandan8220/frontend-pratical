@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .counter-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+      font-size: 1.6rem;
+    }
+
+    .count-display {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #0d6efd;
+    }
+
+    .message {
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #6c757d;
+      min-height: 20px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap; 
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      color: white;
+    }
+
+    .btn-inc { background: #198754; }
+    .btn-inc:hover { background: #157347; }
+
+    .btn-dec { background: #dc3545; }
+    .btn-dec:hover { background: #bb2d3b; }
+
+    .btn-reset { background: #0d6efd; }
+    .btn-reset:hover { background: #0b5ed7; }
+
+    /* 🔹 Responsive tweaks */
+    @media (max-width: 480px) {
+      .counter-container {
+        padding: 20px;
+      }
+
+      .count-display {
+        font-size: 2.4rem;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+      }
+
+      button {
+        flex: 100%;
+        font-size: 15px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="counter-container">
+    <h2>Counter App</h2>
+    <div class="count-display" id="count">0</div>
+    <div class="message" id="message"></div>
+    <div class="btn-row">
+      <button class="btn-dec" id="decrement">-</button>
+      <button class="btn-reset" id="reset">Reset</button>
+      <button class="btn-inc" id="increment">+</button>
+    </div>
+  </div>
+
+  <script>
+    const countEl = document.getElementById("count");
+    const messageEl = document.getElementById("message");
+    const incBtn = document.getElementById("increment");
+    const decBtn = document.getElementById("decrement");
+    const resetBtn = document.getElementById("reset");
+
+    let count = 0;
+
+    function updateDisplay() {
+      countEl.textContent = count;
+
+      if (count < 0) {
+        messageEl.textContent = "Low Count";
+        messageEl.style.color = "#dc3545";
+      } else if (count > 10) {
+        messageEl.textContent = "High Count";
+        messageEl.style.color = "#198754";
+      } else {
+        messageEl.textContent = "";
+      }
+    }
+
+    incBtn.addEventListener("click", () => {
+      count++;
+      updateDisplay();
+    });
+
+    decBtn.addEventListener("click", () => {
+      count--;
+      updateDisplay();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      count = 0;
+      updateDisplay();
+    });
+
+    updateDisplay();
+  </script>
+</body>
+</html>
